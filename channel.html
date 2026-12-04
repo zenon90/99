@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>قناة التحديثات | Zenon</title>
+  <link rel="icon" type="image/jpeg" href="fav.jpg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: { fontFamily: { sans: ['Segoe UI', 'Tahoma', 'Arial', 'sans-serif'] } } }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: auto; }
+    body {
+      background: radial-gradient(circle at 15% 15%, rgba(124, 58, 237, 0.14) 0%, transparent 45%), linear-gradient(180deg, #090314 0%, #120726 100%);
+      color: #f3e8ff;
+      min-height: 100vh;
+    }
+    .zenon-card {
+      background: linear-gradient(180deg, rgba(28, 11, 58, 0.94), rgba(16, 6, 35, 0.98));
+      border: 1px solid rgba(168, 85, 247, 0.25);
+      border-radius: 1.75rem;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+    .neon-btn {
+      background: linear-gradient(90deg, #7c3aed 0%, #c026d3 100%);
+      border: 1px solid rgba(232, 121, 249, 0.35);
+      border-radius: 9999px;
+    }
+    .zenon-input {
+      background: rgba(11, 4, 24, 0.9);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      border-radius: 1.25rem;
+      color: #f3e8ff;
+    }
+    .zenon-input:focus { outline: none; border-color: #d946ef; }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen">
+  <header class="sticky top-0 z-50 px-3 sm:px-6 pt-3">
+    <div class="max-w-6xl mx-auto zenon-card rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="index" class="p-2 rounded-full bg-purple-950/90 border border-purple-500/35 text-purple-200 hover:text-white">
+          <i data-lucide="arrow-right" class="w-5 h-5"></i>
+        </a>
+        <span class="font-black text-lg text-white">قناة التحديثات</span>
+      </div>
+      <a href="profile" class="flex items-center gap-2 p-1 pe-3 rounded-full bg-purple-950/90 border border-purple-500/35">
+        <img src="fav.jpg" onerror="this.src='https://placehold.co/80x80/2f1261/e9d5ff?text=Z'" alt="الملف الشخصي" class="w-8 h-8 rounded-full object-cover" />
+        <span class="text-xs font-bold text-purple-100">ملفي</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-4xl mx-auto px-3 sm:px-6 py-8 space-y-6">
+    <section class="zenon-card rounded-3xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h1 class="text-xl font-black text-white">نشر تحديث جديد</h1>
+        <span class="text-xs text-fuchsia-300 font-semibold">المطور والمشرفون</span>
+      </div>
+      <div class="relative flex items-center gap-2">
+        <textarea id="post-text" rows="3" placeholder="اكتب نص التحديث هنا..." class="zenon-input flex-1 p-4 text-sm"></textarea>
+        <button onclick="toggleAttachMenu()" title="إرفاق" class="p-3.5 rounded-full bg-purple-950/90 border border-purple-500/40 text-fuchsia-300 hover:text-white shrink-0">
+          <i data-lucide="paperclip" class="w-5 h-5"></i>
+        </button>
+        <div id="attach-menu" class="hidden absolute top-full end-0 mt-2 w-64 zenon-card rounded-3xl p-3 z-30 space-y-2 border-fuchsia-500/45">
+          <button onclick="pickMedia()" class="w-full px-3.5 py-2.5 rounded-2xl bg-purple-950/80 hover:bg-purple-800/50 text-xs font-bold text-purple-100 flex items-center gap-2.5 text-start">
+            <i data-lucide="film" class="w-4 h-4 text-fuchsia-400"></i>
+            <span>الوسائط (صورة أو فيديو حتى 5 دقائق)</span>
+          </button>
+          <button onclick="addButtonAttachment()" class="w-full px-3.5 py-2.5 rounded-2xl bg-purple-950/80 hover:bg-purple-800/50 text-xs font-bold text-purple-100 flex items-center gap-2.5 text-start">
+            <i data-lucide="link-2" class="w-4 h-4 text-fuchsia-400"></i>
+            <span>زر (حتى 3 أزرار برابط)</span>
+          </button>
+        </div>
+      </div>
+      <input id="media-file-input" type="file" accept="image/*,video/*" class="hidden" onchange="handleMediaSelected(event)" />
+      <div id="attachments-preview" class="space-y-2 text-xs text-fuchsia-300"></div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <input id="author-name" type="text" placeholder="اسم الناشر" value="Zenon" class="zenon-input px-4 py-2.5 text-xs" />
+        <input id="author-tag" type="text" placeholder="الوسم" value="المطور المؤسس" class="zenon-input px-4 py-2.5 text-xs" />
+      </div>
+      <button onclick="publishPost()" class="neon-btn px-6 py-3 rounded-full text-xs font-bold text-white flex items-center gap-2">
+        <i data-lucide="send" class="w-4 h-4"></i>
+        <span>نشر في القناة</span>
+      </button>
+    </section>
+
+    <section id="posts-feed" class="space-y-5"></section>
+  </main>
+
+  <footer class="px-3 sm:px-6 pb-8 pt-4">
+    <div class="max-w-6xl mx-auto zenon-card rounded-3xl p-6 text-center space-y-3">
+      <div class="flex flex-wrap items-center justify-center gap-4 text-xs font-bold text-purple-200">
+        <a href="https://wa.me/201117092028" target="_blank" rel="noopener" class="hover:text-fuchsia-400">واتساب</a>
+        <a href="https://t.me/201117092028" target="_blank" rel="noopener" class="hover:text-fuchsia-400">تليجرام</a>
+        <a href="mailto:zenon.90x@gmail.com" class="hover:text-fuchsia-400">جيميل</a>
+        <a href="https://www.facebook.com/share/1Lvm3GtkkZ/" target="_blank" rel="noopener" class="hover:text-fuchsia-400">فيسبوك</a>
+        <a href="https://www.instagram.com/zenon_v90?hvrq=NGg5OG9hYXIwNWJ3" target="_blank" rel="noopener" class="hover:text-fuchsia-400">إنستجرام</a>
+      </div>
+      <p class="text-sm font-bold text-white">جميع الحقوق محفوظة zenon 90 ®</p>
+      <div class="flex items-center justify-center gap-3 text-xs text-fuchsia-300">
+        <a href="https://zenon90.github.io/profile/" target="_blank" rel="noopener" class="hover:underline">عن المطور</a>
+        <span>|</span>
+        <a href="https://zenon90.github.io/hubing/" target="_blank" rel="noopener" class="hover:underline">سياسة الخدمة</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let attachedMedia = null;
+    let attachedButtons = [];
+    let posts = JSON.parse(localStorage.getItem('zenon_channel_posts') || '[]');
+    if (posts.length === 0) {
+      posts = [{ id: 'p1', author: 'Zenon', tag: 'المطور المؤسس', text: 'مرحباً بكم في قناة التحديثات الرسمية لمنصة Zenon.', media: null, buttons: [], reactions: [], comments: [] }];
+    }
+    function toggleAttachMenu() { document.getElementById('attach-menu').classList.toggle('hidden'); }
+    function pickMedia() { document.getElementById('attach-menu').classList.add('hidden'); document.getElementById('media-file-input').click(); }
+    function handleMediaSelected(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (file.type.startsWith('video/')) {
+        const video = document.createElement('video');
+        video.preload = 'metadata';
+        video.onloadedmetadata = () => {
+          URL.revokeObjectURL(video.src);
+          if (video.duration > 300) { document.getElementById('attachments-preview').innerHTML = '<p class="text-rose-300">الحد الأقصى للفيديو هو 5 دقائق.</p>'; return; }
+          attachedMedia = { type: 'video', name: file.name, url: URL.createObjectURL(file) };
+          renderAttachmentsPreview();
+        };
+        video.src = URL.createObjectURL(file);
+      } else {
+        attachedMedia = { type: 'image', name: file.name, url: URL.createObjectURL(file) };
+        renderAttachmentsPreview();
+      }
+    }
+    function addButtonAttachment() {
+      document.getElementById('attach-menu').classList.add('hidden');
+      if (attachedButtons.length >= 3) return;
+      attachedButtons.push({ label: `رابط ${attachedButtons.length + 1}`, url: 'https://zenon90.github.io/profile/' });
+      renderAttachmentsPreview();
+    }
+    function renderAttachmentsPreview() {
+      let html = attachedMedia ? `<p>مرفق وسائط: ${attachedMedia.name}</p>` : '';
+      attachedButtons.forEach((b, idx) => {
+        html += `<div class="flex gap-2 items-center"><input type="text" value="${b.label}" onchange="attachedButtons[${idx}].label=this.value" class="zenon-input px-3 py-1.5 text-xs flex-1" /><input type="url" value="${b.url}" onchange="attachedButtons[${idx}].url=this.value" class="zenon-input px-3 py-1.5 text-xs flex-1" /></div>`;
+      });
+      document.getElementById('attachments-preview').innerHTML = html;
+    }
+    function publishPost() {
+      const text = document.getElementById('post-text').value.trim();
+      const author = document.getElementById('author-name').value.trim() || 'Zenon';
+      const tag = document.getElementById('author-tag').value.trim() || 'مشرف';
+      if (!text && !attachedMedia && attachedButtons.length === 0) return;
+      posts.unshift({ id: 'p_' + Date.now(), author, tag, text, media: attachedMedia, buttons: [...attachedButtons], reactions: [], comments: [] });
+      localStorage.setItem('zenon_channel_posts', JSON.stringify(posts));
+      document.getElementById('post-text').value = '';
+      attachedMedia = null; attachedButtons = [];
+      document.getElementById('attachments-preview').innerHTML = '';
+      renderPosts();
+    }
+    function deletePost(id) {
+      posts = posts.filter(p => p.id !== id);
+      localStorage.setItem('zenon_channel_posts', JSON.stringify(posts));
+      renderPosts();
+    }
+    function reactOnce(postId, emoji) {
+      const post = posts.find(p => p.id === postId);
+      if (!post) return;
+      if (!post.reactions.some(r => r.user === 'مستخدم_حالي')) {
+        post.reactions.push({ user: 'مستخدم_حالي', emoji });
+        localStorage.setItem('zenon_channel_posts', JSON.stringify(posts));
+        renderPosts();
+      }
+    }
+    function addComment(postId, inputId) {
+      const input = document.getElementById(inputId);
+      const txt = input.value.trim();
+      if (!txt) return;
+      const post = posts.find(p => p.id === postId);
+      if (!post) return;
+      post.comments.push({ user: 'مستخدم_حالي', text: txt });
+      input.value = '';
+      localStorage.setItem('zenon_channel_posts', JSON.stringify(posts));
+      renderPosts();
+    }
+    function renderPosts() {
+      document.getElementById('posts-feed').innerHTML = posts.map(p => `
+        <article class="zenon-card rounded-3xl p-6 space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-purple-500/20">
+            <div class="flex items-center gap-3">
+              <img src="fav.jpg" onerror="this.src='https://placehold.co/80x80/4c1d95/ffffff?text=Z'" class="w-10 h-10 rounded-full object-cover" />
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-bold text-sm text-white">${p.author}</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-fuchsia-800/80 text-[10px] font-bold text-white">${p.tag}</span>
+                </div>
+                <a href="profile" class="text-[11px] text-fuchsia-300 hover:underline">عرض الملف الشخصي</a>
+              </div>
+            </div>
+            <button onclick="deletePost('${p.id}')" class="p-2 rounded-full bg-rose-950/60 text-rose-300 hover:text-white"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+          </div>
+          <p class="text-sm text-purple-100 leading-relaxed">${p.text || ''}</p>
+          ${p.media ? (p.media.type === 'video' ? `<video src="${p.media.url}" controls class="w-full rounded-2xl max-h-80 bg-black"></video>` : `<img src="${p.media.url}" class="w-full rounded-2xl max-h-80 object-cover" />`) : ''}
+          ${(p.buttons && p.buttons.length) ? `<div class="flex flex-wrap gap-2">${p.buttons.map(b => `<a href="${b.url}" target="_blank" rel="noopener" class="neon-btn px-4 py-2 text-xs font-bold text-white">${b.label}</a>`).join('')}</div>` : ''}
+          <div class="pt-3 border-t border-purple-500/20 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <input id="emoji-in-${p.id}" type="text" placeholder="إيموجي" class="zenon-input px-3 py-1.5 text-xs w-24" />
+              <button onclick="reactOnce('${p.id}', document.getElementById('emoji-in-${p.id}').value || '👍')" class="px-3.5 py-1.5 rounded-full bg-purple-950/80 border border-fuchsia-500/35 text-xs font-bold text-fuchsia-200">تفاعل</button>
+            </div>
+            <div class="text-xs text-purple-300">المتفاعلون: ${p.reactions.map(r => `<a href="profile" class="text-fuchsia-300 hover:underline">${r.user} (${r.emoji})</a>`).join('، ') || 'لا يوجد بعد'}</div>
+          </div>
+          <div class="space-y-2 pt-2">
+            ${p.comments.map(c => `<div class="bg-purple-950/70 rounded-2xl px-3.5 py-2 text-xs text-purple-100"><a href="profile" class="font-bold text-fuchsia-300 hover:underline">${c.user}:</a> ${c.text}</div>`).join('')}
+            <div class="flex gap-2">
+              <input id="cmt-${p.id}" type="text" placeholder="أضف تعليقاً..." class="zenon-input flex-1 px-4 py-2 text-xs" />
+              <button onclick="addComment('${p.id}', 'cmt-${p.id}')" class="neon-btn px-4 py-2 text-xs font-bold text-white">تعليق</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+    renderPosts();
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>
