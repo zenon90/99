@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zenon | منصة تطوير البرمجيات</title>
+  <link rel="icon" type="image/jpeg" href="fav.jpg" />
+  <link rel="apple-touch-icon" href="fav.jpg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Segoe UI', 'Tahoma', 'Arial', 'Helvetica Neue', 'sans-serif'],
+            mono: ['Consolas', 'Courier New', 'monospace'],
+          },
+          colors: {
+            zenon: {
+              950: '#090314',
+              900: '#120726',
+              800: '#1e0b3e',
+              700: '#2f1261',
+              600: '#4c1d95',
+              500: '#7c3aed',
+              400: '#a855f7',
+              neon: '#d946ef',
+              glow: '#c026d3',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: auto; }
+    body {
+      background-color: #090314;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(124, 58, 237, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(217, 70, 239, 0.12) 0%, transparent 45%),
+        linear-gradient(180deg, #090314 0%, #120726 100%);
+      color: #f3e8ff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .zenon-card {
+      background: linear-gradient(180deg, rgba(28, 11, 58, 0.94), rgba(16, 6, 35, 0.98));
+      border: 1px solid rgba(168, 85, 247, 0.25);
+      border-radius: 1.75rem;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+    .zenon-card-hover:hover {
+      transform: translateY(-2px);
+      border-color: rgba(217, 70, 239, 0.65);
+    }
+    .neon-btn {
+      background: linear-gradient(90deg, #7c3aed 0%, #c026d3 100%);
+      border: 1px solid rgba(232, 121, 249, 0.35);
+      border-radius: 9999px;
+      transition: filter 0.15s ease, transform 0.15s ease;
+    }
+    .neon-btn:hover { filter: brightness(1.1); }
+    .zenon-input {
+      background: rgba(11, 4, 24, 0.9);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      border-radius: 1.25rem;
+      color: #f3e8ff;
+    }
+    .zenon-input:focus { outline: none; border-color: #d946ef; }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen">
+  <audio id="bg-music" src="audio.mp3" loop preload="auto"></audio>
+
+  <header class="sticky top-0 z-50 px-3 sm:px-6 pt-3">
+    <div class="max-w-7xl mx-auto zenon-card rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <button onclick="navigateTo('home')" class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-gradient-to-br from-violet-600 to-fuchsia-600 flex items-center justify-center">
+            <i data-lucide="terminal" class="w-4 h-4 text-white"></i>
+          </div>
+          <span class="text-xl sm:text-2xl font-black text-white">ZENON</span>
+        </button>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <a href="https://github.com/zenon90/zenon/releases/latest/download/zenon-app.apk" target="_blank" rel="noopener" class="neon-btn px-4 py-2 text-xs font-bold text-white flex items-center gap-2">
+          <i data-lucide="smartphone" class="w-4 h-4"></i>
+          <span>تحميل التطبيق</span>
+        </a>
+        <img src="fav.jpg" onerror="this.src='https://placehold.co/80x80/2f1261/e9d5ff?text=Z'" alt="Zenon" class="w-9 h-9 rounded-full object-cover border border-fuchsia-500/50" />
+      </div>
+    </div>
+  </header>
+
+  <main id="app-content" class="flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 py-8 space-y-8">
+    <section class="zenon-card rounded-3xl p-6 sm:p-10 flex flex-col lg:flex-row items-center justify-between gap-8">
+      <div class="space-y-4 text-center lg:text-start max-w-2xl">
+        <h1 class="text-3xl sm:text-5xl font-black text-white">منصة <span class="text-fuchsia-400">ZENON</span> لتطوير البرمجيات</h1>
+        <p class="text-sm sm:text-base text-purple-200/90 leading-relaxed">
+          إدارة المشاريع البرمجية، عرض الأعمال، استقبال طلبات العملاء، وبناء المواقع والتطبيقات والبوتات.
+        </p>
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+          <button onclick="navigateTo('services')" class="neon-btn px-6 py-3 text-sm font-bold text-white">الخدمات</button>
+          <button onclick="navigateTo('projects')" class="px-6 py-3 rounded-full bg-purple-950/80 border border-purple-500/40 text-sm font-bold text-purple-100">أعمال المطور</button>
+        </div>
+      </div>
+      <div class="w-52 h-52 sm:w-64 sm:h-64 rounded-full p-2 bg-gradient-to-tr from-violet-600 via-fuchsia-500 to-purple-300 shrink-0">
+        <img src="hero.jpg" onerror="this.src='https://placehold.co/400x400/2f1261/f0abfc?text=ZENON'" alt="Zenon Hero" class="w-full h-full rounded-full object-cover border-4 border-zenon-950" />
+      </div>
+    </section>
+
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div onclick="navigateTo('channel')" class="zenon-card zenon-card-hover rounded-3xl p-6 cursor-pointer space-y-2">
+        <h3 class="text-lg font-extrabold text-white">قناة التحديثات</h3>
+        <p class="text-xs text-purple-200/80">أحدث الأخبار والتحديثات والتفاعلات.</p>
+      </div>
+      <div onclick="navigateTo('projects')" class="zenon-card zenon-card-hover rounded-3xl p-6 cursor-pointer space-y-2">
+        <h3 class="text-lg font-extrabold text-white">أعمال المطور</h3>
+        <p class="text-xs text-purple-200/80">مواقع، تطبيقات، وبوتات واتساب وتليجرام وديسكورد.</p>
+      </div>
+      <div onclick="navigateTo('collabs')" class="zenon-card zenon-card-hover rounded-3xl p-6 cursor-pointer space-y-2">
+        <h3 class="text-lg font-extrabold text-white">أعمال التعاون</h3>
+        <p class="text-xs text-purple-200/80">مشاريع مشتركة مع مطورين آخرين.</p>
+      </div>
+      <div onclick="navigateTo('services')" class="zenon-card zenon-card-hover rounded-3xl p-6 cursor-pointer space-y-2">
+        <h3 class="text-lg font-extrabold text-white">الخدمات</h3>
+        <p class="text-xs text-purple-200/80">اطلب خدمتك البرمجية مباشرة.</p>
+      </div>
+      <div onclick="navigateTo('delivered')" class="zenon-card zenon-card-hover rounded-3xl p-6 cursor-pointer space-y-2">
+        <h3 class="text-lg font-extrabold text-white">خدمات تم تقديمها</h3>
+        <p class="text-xs text-purple-200/80">سجل الخدمات المنفذة للعملاء.</p>
+      </div>
+      <div onclick="navigateTo('contact')" class="zenon-card zenon-card-hover rounded-3xl p-6 cursor-pointer space-y-2">
+        <h3 class="text-lg font-extrabold text-white">تواصل مع المطور مباشرة</h3>
+        <p class="text-xs text-purple-200/80">أرسل رسالتك أو استفسارك مباشرة.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="px-3 sm:px-6 pb-8 pt-4">
+    <div class="max-w-7xl mx-auto zenon-card rounded-3xl p-6 text-center space-y-3">
+      <div class="flex flex-wrap items-center justify-center gap-4 text-xs font-bold text-purple-200">
+        <a href="https://wa.me/201117092028" target="_blank" rel="noopener" class="hover:text-fuchsia-400">واتساب</a>
+        <a href="https://t.me/201117092028" target="_blank" rel="noopener" class="hover:text-fuchsia-400">تليجرام</a>
+        <a href="mailto:zenon.90x@gmail.com" class="hover:text-fuchsia-400">جيميل</a>
+        <a href="https://www.facebook.com/share/1Lvm3GtkkZ/" target="_blank" rel="noopener" class="hover:text-fuchsia-400">فيسبوك</a>
+        <a href="https://www.instagram.com/zenon_v90?hvrq=NGg5OG9hYXIwNWJ3" target="_blank" rel="noopener" class="hover:text-fuchsia-400">إنستجرام</a>
+      </div>
+      <p class="text-sm font-bold text-white">جميع الحقوق محفوظة zenon 90 ®</p>
+      <div class="flex items-center justify-center gap-3 text-xs text-fuchsia-300">
+        <a href="https://zenon90.github.io/profile/" target="_blank" rel="noopener" class="hover:underline">عن المطور</a>
+        <span>|</span>
+        <a href="https://zenon90.github.io/hubing/" target="_blank" rel="noopener" class="hover:underline">سياسة الخدمة</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    window.navigateTo = function(route) {
+      try {
+        window.history.pushState({ route }, '', route === 'home' ? '/' : `/${route}`);
+      } catch (e) {}
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
